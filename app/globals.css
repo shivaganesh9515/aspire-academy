@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: rgb(249, 92, 44);
+  --color-brand-secondary: rgb(255, 103, 56);
+  --color-neutral-background: rgb(251, 249, 245);
+  --color-neutral-surface: rgb(241, 238, 227);
+  --color-text-primary: rgb(0, 0, 0);
+  --color-text-secondary: rgb(51, 51, 51);
+  --color-text-muted: rgb(153, 153, 153);
+
+  --font-primary: "Inter Tight", sans-serif;
+
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 24px;
+  --spacing-lg: 40px;
+  --spacing-xl: 60px;
+  --spacing-section: 150px;
+
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 100px;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* ── Custom Animations ── */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes float-alt {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes word-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Scroll Reveal ── */
+
+.animate-on-scroll-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animate-on-scroll-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-visible {
+  opacity: 1;
+  transform: translate(0);
+}
+
+/* ── Button Slide-Up Effect ── */
+
+.btn-inner-wrap {
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.btn-slide-up {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.btn-slide-up > div {
+  transition: transform 0.3s ease-in-out;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.group:hover .btn-slide-up > div {
+  transform: translateY(-100%);
+}
+
+/* ── Nav Link Styles ── */
+
+.nav-link-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  transition: color 0.3s;
+  color: var(--color-text-primary);
+}
+
+.nav-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: var(--color-neutral-surface);
+  font-size: 12px;
+}
+
+/* ── Section Title ── */
+
+.section-title-line {
+  flex-grow: 1;
+  height: 1px;
+  background: var(--color-text-primary);
+  position: relative;
+}
+
+.section-title-dot {
+  position: absolute;
+  right: -6px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-text-primary);
+}
+
+/* ── Body ── */
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
